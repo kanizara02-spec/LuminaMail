@@ -1,0 +1,388 @@
+.home{
+
+display:flex;
+
+min-height:100vh;
+
+background:#f5f7ff;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+
+/* SIDEBAR */
+
+.sidebar{
+
+width:250px;
+
+background:white;
+
+padding:25px;
+
+box-shadow:0 0 15px #ddd;
+
+}
+
+
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin-bottom:30px;
+
+}
+
+
+
+.logo img{
+
+width:50px;
+
+height:50px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+}
+
+
+
+.logo h1{
+
+color:#111;
+
+font-size:25px;
+
+}
+
+
+
+
+
+.sidebar button{
+
+width:100%;
+
+padding:14px;
+
+margin:8px 0;
+
+border:none;
+
+border-radius:10px;
+
+background:#4f46e5;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+
+.sidebar button:hover{
+
+background:#3730a3;
+
+}
+
+
+
+
+
+/* CONTENT */
+
+.content{
+
+flex:1;
+
+padding:30px;
+
+}
+
+
+
+.content h1{
+
+color:#111;
+
+}
+
+
+
+.content h2{
+
+color:#222;
+
+margin-top:20px;
+
+}
+
+
+
+
+
+/* MAIL CARD */
+
+.mail-card{
+
+background:white;
+
+padding:20px;
+
+margin:15px 0;
+
+border-radius:15px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+}
+
+
+
+.mail-card h3{
+
+color:#111;
+
+font-size:20px;
+
+margin-bottom:10px;
+
+}
+
+
+
+.mail-card p{
+
+color:#333;
+
+font-size:16px;
+
+margin:8px 0;
+
+}
+
+
+
+
+
+.mail-card button{
+
+padding:8px 15px;
+
+margin-right:10px;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+background:#4f46e5;
+
+color:white;
+
+}
+
+
+
+
+
+
+/* COMPOSE */
+
+.compose-box{
+
+padding:30px;
+
+}
+
+
+
+.compose-box input,
+
+.compose-box textarea{
+
+display:block;
+
+width:400px;
+
+padding:12px;
+
+margin:15px 0;
+
+border:1px solid #ccc;
+
+border-radius:8px;
+
+}
+
+
+
+.compose-box textarea{
+
+height:150px;
+
+}
+
+
+
+.compose-box button{
+
+padding:12px 30px;
+
+background:#4f46e5;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}package com.Minimail.backend.config
+
+import com.Minimail.backend.jwt.JwtFilter
+
+import org.springframework.context.annotation.Bean
+import org.springframework.context.annotation.Configuration
+
+import org.springframework.security.config.Customizer
+import org.springframework.security.config.annotation.web.builders.HttpSecurity
+import org.springframework.security.config.http.SessionCreationPolicy
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder
+
+import org.springframework.security.web.SecurityFilterChain
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
+
+import org.springframework.web.cors.CorsConfiguration
+import org.springframework.web.cors.CorsConfigurationSource
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource
+
+
+import java.util.List
+
+
+@Configuration
+public class SecurityConfig {
+
+
+    private final JwtFilter jwtFilter;
+
+
+    public SecurityConfig(JwtFilter jwtFilter){
+        this.jwtFilter = jwtFilter;
+    }
+
+
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder(){
+
+        return new BCryptPasswordEncoder();
+
+    }
+
+
+
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource(){
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(
+                List.of("http://localhost:5173")
+        );
+
+        configuration.setAllowedMethods(
+                List.of("GET","POST","PUT","DELETE","OPTIONS")
+        );
+
+        configuration.setAllowedHeaders(
+                List.of("*")
+        );
+
+        configuration.setAllowCredentials(true);
+
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+
+        source.registerCorsConfiguration(
+                "/**",
+                configuration
+        );
+
+
+        return source;
+
+    }
+
+
+
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
+
+        http
+                .csrf(csrf -> csrf.disable())
+
+                .cors(Customizer.withDefaults())
+
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+
+                .authorizeHttpRequests(auth -> auth
+
+                        .requestMatchers(
+                                "/api/users/register",
+                                "/api/users/login"
+                        ).permitAll()
+
+
+                        .requestMatchers(
+                                "/api/users/profile"
+                        ).authenticated()
+
+
+                        .requestMatchers(
+                                "/api/mail/**"
+                        ).authenticated()
+
+
+                        .anyRequest().permitAll()
+
+                )
+
+
+                .addFilterBefore(
+                        jwtFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
+
+        return http.build();
+
+    }
+

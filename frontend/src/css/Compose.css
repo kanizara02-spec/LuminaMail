@@ -1,0 +1,108 @@
+.compose{
+
+padding:40px;
+
+background:#f5f7ff;
+
+min-height:100vh;
+
+}
+
+.compose input,
+.compose textarea{
+
+display:block;
+
+width:400px;
+
+padding:15px;
+
+margin:15px 0;
+
+border-radius:10px;
+
+border:1px solid #ddd;
+
+}
+
+.compose textarea{
+
+height:150px;
+
+}
+
+.compose button{
+
+padding:15px 30px;
+
+border:none;
+
+border-radius:10px;
+
+background:#4f46e5;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+/* AI Assistant Panel */
+
+.ai-toggle-btn{
+    background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+    padding: 12px 24px !important;
+    font-size: 14px;
+    margin: 10px 0 !important;
+}
+
+.ai-panel{
+    width: 400px;
+    background: #ffffff;
+    border: 1px solid #e0d9ff;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 10px 0 20px 0;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+}
+
+.ai-panel h3{
+    margin: 0 0 12px 0;
+    color: #4f46e5;
+    font-size: 16px;
+}
+
+.ai-panel input,
+.ai-panel select{
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+.ai-buttons-row{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.ai-buttons-row button{
+    width: 100%;
+    padding: 12px !important;
+    font-size: 13px;
+    background: #4f46e5 !important;
+}
+
+.ai-buttons-row button:disabled{
+    background: #b7b0e8 !important;
+    cursor: not-allowed;
+}
+
+.ai-error{
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 10px;
+}

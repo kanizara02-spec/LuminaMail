@@ -1,0 +1,169 @@
+.profile {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+
+    background: #f5f7fb;
+
+}
+
+
+
+.profile h1 {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    color: #333;
+
+}
+
+
+
+.profile-card {
+
+    width: 400px;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+
+    text-align: center;
+
+}
+
+
+
+.profile-image {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.default-image {
+
+    width: 120px;
+
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: #ddd;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 50px;
+
+    margin: auto;
+
+    margin-bottom: 15px;
+
+}
+
+
+
+.profile-card input {
+
+    width: 90%;
+
+    padding: 12px;
+
+    margin: 10px;
+
+    border-radius: 8px;
+
+    border: 1px solid #ccc;
+
+    font-size: 15px;
+
+}
+
+
+
+.profile-card button {
+
+    width: 90%;
+
+    padding: 12px;
+
+    margin: 10px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+
+
+.profile-card button:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+
+.profile-card h3 {
+
+    color: #555;
+
+    margin-bottom: 20px;
+
+}
+
+
+
+.profile-card hr {
+
+    margin: 25px 0;
+
+    border: none;
+
+    border-top: 1px solid #ddd;
+
+}
+
+
+
+.profile-card h2 {
+
+    color: #333;
+
+    margin-bottom: 15px;
+
+}
